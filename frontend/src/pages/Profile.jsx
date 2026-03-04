@@ -7,7 +7,7 @@ import toast from "react-hot-toast"
 const API_BASE_URL = import.meta.env.VITE_REACT_APP_API_URL
 
 const Profile = () => {
-  const { user, fetchUser } = useAuth()
+  const { user, updateProfile } = useAuth()
   const [isEditing, setIsEditing] = useState(false)
   const [formData, setFormData] = useState({
     name: user?.name || "",
@@ -24,15 +24,12 @@ const Profile = () => {
   const handleSave = async () => {
     setLoading(true)
     try {
-      const token = localStorage.getItem("token")
-      await axios.put(`${API_BASE_URL}/api/auth/profile`, formData, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-      toast.success("Profile updated successfully!")
-      setIsEditing(false)
-      if (fetchUser) fetchUser()
+      const result = await updateProfile(formData)
+      if (result.success) {
+        setIsEditing(false)
+      }
     } catch (error) {
-      toast.error(error.response?.data?.message || "Failed to update profile")
+      // Error handled in context
     } finally {
       setLoading(false)
     }

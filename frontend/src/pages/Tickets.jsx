@@ -32,6 +32,13 @@ const Tickets = () => {
     } catch (error) { }
   }
 
+  const handleAssign = async (ticketId, userId) => {
+    try {
+      await updateTicket(ticketId, { assignedTo: userId || null })
+      refetch()
+    } catch (error) { }
+  }
+
   const getPriorityColor = (priority) => {
     switch (priority) {
       case "Critical": return "priority-critical"
@@ -141,10 +148,16 @@ const Tickets = () => {
                     </select>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-center">
-                      <User className="h-4 w-4 text-gray-500 mr-2" />
-                      <span className="text-sm text-gray-300">{ticket.assignedTo?.name || "Unassigned"}</span>
-                    </div>
+                    <select
+                      className="text-xs rounded-full px-2 py-1 border-0 bg-white/[0.03] text-gray-300"
+                      value={ticket.assignedTo?._id || ""}
+                      onChange={(e) => handleAssign(ticket._id, e.target.value)}
+                    >
+                      <option value="">Unassigned</option>
+                      {users?.map((u) => (
+                        <option key={u._id} value={u._id}>{u.name}</option>
+                      ))}
+                    </select>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-400">
                     <div className="flex items-center">
@@ -225,6 +238,7 @@ const Tickets = () => {
           ticket={selectedTicket}
           onClose={() => setSelectedTicket(null)}
           onUpdate={() => refetch()}
+          users={users}
         />
       )}
     </div>

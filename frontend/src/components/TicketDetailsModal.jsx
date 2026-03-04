@@ -4,11 +4,12 @@ import { useData } from "../contexts/DataContext"
 import { useAuth } from "../contexts/AuthContext"
 import { X, Paperclip, Calendar, User, Clock } from "lucide-react"
 
-const TicketDetailsModal = ({ ticket, onClose, onUpdate }) => {
-  const { addTicketComment } = useData()
+const TicketDetailsModal = ({ ticket, onClose, onUpdate, users }) => {
+  const { addTicketComment, updateTicket } = useData()
   const { user } = useAuth()
   const [newComment, setNewComment] = useState("")
   const [loading, setLoading] = useState(false)
+  const [assigning, setAssigning] = useState(false)
 
   const handleAddComment = async (e) => {
     e.preventDefault()
@@ -22,6 +23,17 @@ const TicketDetailsModal = ({ ticket, onClose, onUpdate }) => {
       } finally {
         setLoading(false)
       }
+    }
+  }
+
+  const handleAssign = async (userId) => {
+    setAssigning(true)
+    try {
+      await updateTicket(ticket._id, { assignedTo: userId || null })
+      onUpdate()
+    } catch (error) {
+    } finally {
+      setAssigning(false)
     }
   }
 
@@ -150,12 +162,22 @@ const TicketDetailsModal = ({ ticket, onClose, onUpdate }) => {
                         <p className="text-sm font-medium text-gray-300">{ticket.reportedBy?.name}</p>
                       </div>
                     </div>
-                    <div className="flex items-center">
-                      <User className="h-4 w-4 text-gray-500 mr-2" />
-                      <div>
+                    <div>
+                      <div className="flex items-center mb-1.5">
+                        <User className="h-4 w-4 text-gray-500 mr-2" />
                         <p className="text-xs text-gray-500">Assigned to</p>
-                        <p className="text-sm font-medium text-gray-300">{ticket.assignedTo?.name || "Unassigned"}</p>
                       </div>
+                      <select
+                        className="select text-sm"
+                        value={ticket.assignedTo?._id || ""}
+                        onChange={(e) => handleAssign(e.target.value)}
+                        disabled={assigning}
+                      >
+                        <option value="">Unassigned</option>
+                        {users?.map((u) => (
+                          <option key={u._id} value={u._id}>{u.name} ({u.role?.replace("_", " ")})</option>
+                        ))}
+                      </select>
                     </div>
                   </div>
                 </div>

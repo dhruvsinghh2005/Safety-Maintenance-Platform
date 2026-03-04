@@ -1,6 +1,7 @@
 const express = require("express")
 const mongoose = require("mongoose")
 const cors = require("cors")
+const User = require("./models/User")
 const dotenv = require("dotenv")
 const path = require("path")
 
@@ -20,8 +21,8 @@ const app = express()
 // Middleware
 app.use(cors({
   origin: "https://safety-management-f.onrender.com",
-  methods: ["GET", "POST", "PUT", "DELETE"],
-  allowedHeaders: ["Content-Type", "Authorization"],  
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true,
 }))
 app.use(express.json())
@@ -50,6 +51,17 @@ app.use("/api/incidents", incidentRoutes)
 app.use("/api/maintenance", maintenanceRoutes)
 app.use("/api/analytics", analyticsRoutes)
 app.use("/api/upload", uploadRoutes) // Add upload routes
+
+// Get all users (for assignment dropdowns)
+const { auth } = require("./middlewares/auth")
+app.get("/api/users", auth, async (req, res) => {
+  try {
+    const users = await User.find().select("name email role department").sort({ name: 1 })
+    res.json(users)
+  } catch (error) {
+    res.status(500).json({ message: error.message })
+  }
+})
 
 // Health check
 app.get("/api/health", (req, res) => {
