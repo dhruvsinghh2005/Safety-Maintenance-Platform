@@ -25,95 +25,60 @@ const CreateIncidentModal = ({ onClose, onSuccess }) => {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
-
     try {
-      await createIncident({
-        ...formData,
-        incidentDate: new Date(formData.incidentDate).toISOString(),
-      })
+      await createIncident({ ...formData, incidentDate: new Date(formData.incidentDate).toISOString() })
       onSuccess()
     } catch (error) {
-      // Error is handled in the context
     } finally {
       setLoading(false)
     }
   }
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    })
+    setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
   const handleArrayChange = (arrayName, index, field, value) => {
     const newArray = [...formData[arrayName]]
     newArray[index][field] = value
-    setFormData({
-      ...formData,
-      [arrayName]: newArray,
-    })
+    setFormData({ ...formData, [arrayName]: newArray })
   }
 
   const addArrayItem = (arrayName, template) => {
-    setFormData({
-      ...formData,
-      [arrayName]: [...formData[arrayName], template],
-    })
+    setFormData({ ...formData, [arrayName]: [...formData[arrayName], template] })
   }
 
   const removeArrayItem = (arrayName, index) => {
     const newArray = formData[arrayName].filter((_, i) => i !== index)
-    setFormData({
-      ...formData,
-      [arrayName]: newArray,
-    })
+    setFormData({ ...formData, [arrayName]: newArray })
   }
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div className="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-        <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" onClick={onClose} />
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onClick={onClose} />
 
-        <div className="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-4xl sm:w-full">
-          <div className="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4 max-h-screen overflow-y-auto">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-medium text-gray-900">Report Safety Incident</h3>
-              <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
-                <X className="h-6 w-6" />
+        <div className="inline-block align-bottom glass-panel rounded-[20px] text-left overflow-hidden shadow-glass transform transition-all sm:my-8 sm:align-middle sm:max-w-4xl sm:w-full">
+          <div className="px-6 pt-6 pb-6 max-h-[85vh] overflow-y-auto">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-lg font-semibold text-white font-display tracking-wide">Report Safety Incident</h3>
+              <button onClick={onClose} className="text-gray-400 hover:text-white p-1 rounded-lg hover:bg-white/5 transition-colors">
+                <X className="h-5 w-5" />
               </button>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Basic Information */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
-                  <input
-                    type="text"
-                    name="title"
-                    required
-                    className="input"
-                    value={formData.title}
-                    onChange={handleChange}
-                    placeholder="Brief description of the incident"
-                  />
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Title</label>
+                  <input type="text" name="title" required className="input" value={formData.title} onChange={handleChange} placeholder="Brief description of the incident" />
                 </div>
-
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Incident Date</label>
-                  <input
-                    type="date"
-                    name="incidentDate"
-                    required
-                    className="input"
-                    value={formData.incidentDate}
-                    onChange={handleChange}
-                  />
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Incident Date</label>
+                  <input type="date" name="incidentDate" required className="input" value={formData.incidentDate} onChange={handleChange} />
                 </div>
-
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Type</label>
                   <select name="type" className="select" value={formData.type} onChange={handleChange}>
                     <option value="Near Miss">Near Miss</option>
                     <option value="Injury">Injury</option>
@@ -122,9 +87,8 @@ const CreateIncidentModal = ({ onClose, onSuccess }) => {
                     <option value="Security">Security</option>
                   </select>
                 </div>
-
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Severity</label>
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Severity</label>
                   <select name="severity" className="select" value={formData.severity} onChange={handleChange}>
                     <option value="Low">Low</option>
                     <option value="Medium">Medium</option>
@@ -132,22 +96,12 @@ const CreateIncidentModal = ({ onClose, onSuccess }) => {
                     <option value="Critical">Critical</option>
                   </select>
                 </div>
-
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Location</label>
-                  <input
-                    type="text"
-                    name="location"
-                    required
-                    className="input"
-                    value={formData.location}
-                    onChange={handleChange}
-                    placeholder="Specific location where incident occurred"
-                  />
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Location</label>
+                  <input type="text" name="location" required className="input" value={formData.location} onChange={handleChange} placeholder="Specific location where incident occurred" />
                 </div>
-
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                  <label className="block text-sm font-medium text-gray-300 mb-1.5">Department</label>
                   <select name="department" className="select" value={formData.department} onChange={handleChange}>
                     <option value="Rolling Mill">Rolling Mill</option>
                     <option value="Smelting">Smelting</option>
@@ -158,61 +112,25 @@ const CreateIncidentModal = ({ onClose, onSuccess }) => {
                 </div>
               </div>
 
-              {/* Description */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
-                <textarea
-                  name="description"
-                  required
-                  rows={4}
-                  className="textarea"
-                  value={formData.description}
-                  onChange={handleChange}
-                  placeholder="Detailed description of what happened..."
-                />
+                <label className="block text-sm font-medium text-gray-300 mb-1.5">Description</label>
+                <textarea name="description" required rows={4} className="textarea" value={formData.description} onChange={handleChange} placeholder="Detailed description of what happened..." />
               </div>
 
               {/* Involved Persons */}
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <label className="block text-sm font-medium text-gray-700">Involved Persons</label>
-                  <button
-                    type="button"
-                    onClick={() => addArrayItem("involvedPersons", { name: "", role: "", department: "" })}
-                    className="btn btn-secondary text-sm"
-                  >
-                    <Plus className="h-4 w-4 mr-1" />
-                    Add Person
+                  <label className="text-sm font-medium text-gray-300">Involved Persons</label>
+                  <button type="button" onClick={() => addArrayItem("involvedPersons", { name: "", role: "", department: "" })} className="btn btn-secondary text-sm">
+                    <Plus className="h-4 w-4 mr-1" /> Add Person
                   </button>
                 </div>
                 {formData.involvedPersons.map((person, index) => (
                   <div key={index} className="grid grid-cols-1 md:grid-cols-4 gap-2 mb-2">
-                    <input
-                      type="text"
-                      placeholder="Name"
-                      className="input"
-                      value={person.name}
-                      onChange={(e) => handleArrayChange("involvedPersons", index, "name", e.target.value)}
-                    />
-                    <input
-                      type="text"
-                      placeholder="Role"
-                      className="input"
-                      value={person.role}
-                      onChange={(e) => handleArrayChange("involvedPersons", index, "role", e.target.value)}
-                    />
-                    <input
-                      type="text"
-                      placeholder="Department"
-                      className="input"
-                      value={person.department}
-                      onChange={(e) => handleArrayChange("involvedPersons", index, "department", e.target.value)}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => removeArrayItem("involvedPersons", index)}
-                      className="btn btn-danger text-sm"
-                    >
+                    <input type="text" placeholder="Name" className="input" value={person.name} onChange={(e) => handleArrayChange("involvedPersons", index, "name", e.target.value)} />
+                    <input type="text" placeholder="Role" className="input" value={person.role} onChange={(e) => handleArrayChange("involvedPersons", index, "role", e.target.value)} />
+                    <input type="text" placeholder="Department" className="input" value={person.department} onChange={(e) => handleArrayChange("involvedPersons", index, "department", e.target.value)} />
+                    <button type="button" onClick={() => removeArrayItem("involvedPersons", index)} className="btn btn-danger text-sm">
                       <Minus className="h-4 w-4" />
                     </button>
                   </div>
@@ -222,60 +140,29 @@ const CreateIncidentModal = ({ onClose, onSuccess }) => {
               {/* Witnesses */}
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <label className="block text-sm font-medium text-gray-700">Witnesses</label>
-                  <button
-                    type="button"
-                    onClick={() => addArrayItem("witnesses", { name: "", contact: "" })}
-                    className="btn btn-secondary text-sm"
-                  >
-                    <Plus className="h-4 w-4 mr-1" />
-                    Add Witness
+                  <label className="text-sm font-medium text-gray-300">Witnesses</label>
+                  <button type="button" onClick={() => addArrayItem("witnesses", { name: "", contact: "" })} className="btn btn-secondary text-sm">
+                    <Plus className="h-4 w-4 mr-1" /> Add Witness
                   </button>
                 </div>
                 {formData.witnesses.map((witness, index) => (
                   <div key={index} className="grid grid-cols-1 md:grid-cols-3 gap-2 mb-2">
-                    <input
-                      type="text"
-                      placeholder="Name"
-                      className="input"
-                      value={witness.name}
-                      onChange={(e) => handleArrayChange("witnesses", index, "name", e.target.value)}
-                    />
-                    <input
-                      type="text"
-                      placeholder="Contact"
-                      className="input"
-                      value={witness.contact}
-                      onChange={(e) => handleArrayChange("witnesses", index, "contact", e.target.value)}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => removeArrayItem("witnesses", index)}
-                      className="btn btn-danger text-sm"
-                    >
+                    <input type="text" placeholder="Name" className="input" value={witness.name} onChange={(e) => handleArrayChange("witnesses", index, "name", e.target.value)} />
+                    <input type="text" placeholder="Contact" className="input" value={witness.contact} onChange={(e) => handleArrayChange("witnesses", index, "contact", e.target.value)} />
+                    <button type="button" onClick={() => removeArrayItem("witnesses", index)} className="btn btn-danger text-sm">
                       <Minus className="h-4 w-4" />
                     </button>
                   </div>
                 ))}
               </div>
 
-              {/* Immediate Actions */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Immediate Actions Taken</label>
-                <textarea
-                  name="immediateActions"
-                  rows={3}
-                  className="textarea"
-                  value={formData.immediateActions}
-                  onChange={handleChange}
-                  placeholder="Describe any immediate actions taken to address the incident..."
-                />
+                <label className="block text-sm font-medium text-gray-300 mb-1.5">Immediate Actions Taken</label>
+                <textarea name="immediateActions" rows={3} className="textarea" value={formData.immediateActions} onChange={handleChange} placeholder="Describe any immediate actions taken to address the incident..." />
               </div>
 
-              <div className="flex justify-end space-x-3 pt-4">
-                <button type="button" onClick={onClose} className="btn btn-secondary">
-                  Cancel
-                </button>
+              <div className="flex justify-end space-x-3 pt-4 border-t border-white/5">
+                <button type="button" onClick={onClose} className="btn btn-secondary">Cancel</button>
                 <button type="submit" disabled={loading} className="btn btn-primary disabled:opacity-50">
                   {loading ? "Reporting..." : "Report Incident"}
                 </button>

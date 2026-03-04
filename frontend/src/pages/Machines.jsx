@@ -2,7 +2,7 @@ import React from "react"
 import { useState } from "react"
 import { usePaginatedApi } from "../hooks/useApi"
 import { useData } from "../contexts/DataContext"
-import { Search, Filter, Plus, Settings, AlertTriangle } from "lucide-react"
+import { Search, Filter, Plus, Settings, AlertTriangle, Activity } from "lucide-react"
 import LoadingSpinner from "../components/LoadingSpinner"
 import CreateMachineModal from "../components/CreateMachineModal"
 
@@ -32,27 +32,23 @@ const Machines = () => {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case "Running":
-        return "status-running"
-      case "Down":
-        return "status-down"
-      case "Maintenance":
-        return "status-maintenance"
-      default:
-        return "status-idle"
+      case "Running": return "status-running"
+      case "Down": return "status-down"
+      case "Maintenance": return "status-maintenance"
+      default: return "status-idle"
     }
   }
 
   const getStatusIcon = (status) => {
     switch (status) {
       case "Running":
-        return <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+        return <div className="w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.6)]" />
       case "Down":
         return <AlertTriangle className="w-4 h-4 text-red-500" />
       case "Maintenance":
-        return <Settings className="w-4 h-4 text-yellow-500" />
+        return <Settings className="w-4 h-4 text-yellow-500 animate-spin" style={{ animationDuration: "3s" }} />
       default:
-        return <div className="w-2 h-2 bg-gray-500 rounded-full" />
+        return <div className="w-2.5 h-2.5 bg-gray-500 rounded-full" />
     }
   }
 
@@ -62,8 +58,8 @@ const Machines = () => {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Machines</h1>
-          <p className="text-gray-600">Monitor and manage all industrial machines</p>
+          <h1 className="text-3xl font-bold text-white font-display tracking-tight">Machines</h1>
+          <p className="text-sm text-gray-400 mt-1 font-light">Monitor and manage all industrial machines</p>
         </div>
         <button className="btn btn-primary" onClick={() => setShowCreateModal(true)}>
           <Plus className="h-4 w-4 mr-2" />
@@ -75,11 +71,11 @@ const Machines = () => {
       <div className="card p-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500 h-4 w-4" />
             <input
               type="text"
               placeholder="Search machines..."
-              className="input pl-10"
+              className="input pl-11"
               value={filters.search}
               onChange={(e) => handleFilterChange("search", e.target.value)}
             />
@@ -116,16 +112,16 @@ const Machines = () => {
       {/* Machines Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {machines?.map((machine) => (
-          <div key={machine._id} className="card p-6 hover:shadow-lg transition-shadow">
+          <div key={machine._id} className="card p-6 hover:border-cyan-500/20 transition-all duration-300 group">
             <div className="flex items-start justify-between mb-4">
               <div>
-                <h3 className="text-lg font-semibold text-gray-900">{machine.name}</h3>
-                <p className="text-sm text-gray-500">{machine.machineId}</p>
+                <h3 className="text-lg font-semibold text-white font-display group-hover:text-cyan-400 transition-colors">{machine.name}</h3>
+                <p className="text-xs text-gray-500 font-mono">{machine.machineId}</p>
               </div>
               <div className="flex items-center space-x-2">
                 {getStatusIcon(machine.status)}
                 <select
-                  className={`px-2 py-1 text-xs rounded-full border ${getStatusColor(machine.status)}`}
+                  className={`px-2 py-1 text-xs rounded-full ${getStatusColor(machine.status)}`}
                   value={machine.status}
                   onChange={(e) => handleStatusChange(machine._id, e.target.value)}
                 >
@@ -138,22 +134,17 @@ const Machines = () => {
             </div>
 
             <div className="space-y-2 mb-4">
-              <div className="flex justify-between text-sm">
-                <span className="text-gray-500">Department:</span>
-                <span className="font-medium">{machine.department}</span>
-              </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-gray-500">Location:</span>
-                <span className="font-medium">{machine.location}</span>
-              </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-gray-500">Model:</span>
-                <span className="font-medium">{machine.model}</span>
-              </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-gray-500">Operating Hours:</span>
-                <span className="font-medium">{machine.operatingHours?.toLocaleString() || 0}h</span>
-              </div>
+              {[
+                { label: "Department", value: machine.department },
+                { label: "Location", value: machine.location },
+                { label: "Model", value: machine.model },
+                { label: "Operating Hours", value: `${machine.operatingHours?.toLocaleString() || 0}h` },
+              ].map((item) => (
+                <div key={item.label} className="flex justify-between text-sm">
+                  <span className="text-gray-500">{item.label}:</span>
+                  <span className="font-medium text-gray-300">{item.value}</span>
+                </div>
+              ))}
             </div>
 
             <div className="flex space-x-2">
@@ -166,8 +157,8 @@ const Machines = () => {
 
       {machines?.length === 0 && (
         <div className="text-center py-12">
-          <Settings className="mx-auto h-12 w-12 text-gray-400" />
-          <h3 className="mt-2 text-sm font-medium text-gray-900">No machines found</h3>
+          <Settings className="mx-auto h-12 w-12 text-gray-600" />
+          <h3 className="mt-2 text-sm font-medium text-gray-300">No machines found</h3>
           <p className="mt-1 text-sm text-gray-500">Get started by adding a new machine to the system.</p>
           <div className="mt-6">
             <button className="btn btn-primary" onClick={() => setShowCreateModal(true)}>
@@ -178,7 +169,6 @@ const Machines = () => {
         </div>
       )}
 
-      {/* Modals */}
       {showCreateModal && (
         <CreateMachineModal
           onClose={() => setShowCreateModal(false)}

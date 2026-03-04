@@ -3,8 +3,13 @@ import React from "react"
 import { Navigate } from "react-router-dom"
 import LoadingSpinner from "./LoadingSpinner"
 
+// ⚠️ Set to false before deploying to production!
+const DEV_BYPASS = false
+
 const ProtectedRoute = ({ children, allowedRoles = [] }) => {
   const { user, loading } = useAuth()
+
+  if (DEV_BYPASS) return children
 
   if (loading) {
     return <LoadingSpinner />
@@ -22,3 +27,4 @@ const ProtectedRoute = ({ children, allowedRoles = [] }) => {
 }
 
 export default ProtectedRoute
+
