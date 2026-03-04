@@ -23,19 +23,26 @@
 
 <table>
 <tr>
-<td align="center" width="33%">
+<td align="center" width="25%">
+
+### 📈 **Login**
+<img src="frontend/ss/login.png" alt="Analytics Page" width="280" height="180">
+
+</td>
+<td align="center" width="25%">
 
 ### 📊 **Dashboard**
 <img src="frontend/ss/Dashboard.png" alt="Dashboard Screenshot" width="280" height="180">
 
 </td>
-<td align="center" width="33%">
+<td align="center" width="25%">
 
 ### 📈 **Analytics**
 <img src="frontend/ss/Analytics.png" alt="Analytics Page" width="280" height="180">
 
 </td>
-<td align="center" width="33%">
+
+<td align="center" width="25%">
 
 ### 🏭 **Machine View**
 <img src="frontend/ss/Machines.png" alt="Sidebar Example" width="280" height="180">
