@@ -333,12 +333,12 @@ We welcome contributions! Here's how you can help:
 
 <div align="center">
 
-### **Ayush Patel**
+### **Dhruv Raj Singh**
 
 *Full Stack Developer*
 
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ayush-patel1)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ayush-patel05/)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/dhruvsinghh2005)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/dhruv-raj-singh-358691364/)
 
 </div>
 
@@ -373,7 +373,7 @@ Special thanks to these amazing tools and libraries:
 
 ### ⭐ **Star this repo if you found it helpful!**
 
-**Made with ❤️ by [Ayush Patel](https://github.com/ayush-patel1)**
+**Made with ❤️ by [Dhruv Raj Singh](https://github.com/dhruvsinghh2005)**
 
 *Building safer industrial environments, one line of code at a time* 🏭
 
